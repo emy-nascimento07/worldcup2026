@@ -8,7 +8,6 @@
 - **O que mudamos/rejeitamos e por quê:** Aceitamos a estrutura modular proposta porque ela evita duplicação de cabeçalhos de autenticação nas requisições futuras e facilita a divisão de tarefas entre os membros do grupo (um pode focar em estilizar tabelas em `components.js` enquanto outro programa a lógica em `app.js`). Ajustamos o token fornecido para virar uma constante de configuração.
 
 ## 2. Criação da Estrutura do README
-
 * **Data:** 16/06/2026
 * **Contexto do Prompt:** Precisávamos criar um README claro e organizado para explicar o funcionamento do projeto, conforme exigido no edital do desafio.
 * **Prompt Utilizado:** *"crie um README.md explicativo para um projeto em HTML, CSS e JavaScript que consome uma API com autenticação JWT"*
@@ -30,4 +29,13 @@
 - **O que mudamos/rejeitamos e por quê:** Mantivemos toda a proposta de segurança, ajustando apenas o tempo de debounce implícito e mantendo as estruturas CSS em custom variables idênticas às propostas visuais do grupo.
 
 - **Prompt Geral** Atue como um Engenheiro Frontend Senior, especialista em UI/UX e referenciado mundialmente por criar as interfaces mais fluidas, modernas e visualmente impressionantes do mercado. Seu objetivo é me ajudar a construir o melhor projeto frontend da minha vida, superando todas as expectativas de uma atividade acadêmica/profissional. Aqui está o contexto e os requisitos da minha atividade: Para este projeto, você deve adotar as seguintes diretrizes de qualidade extrema: 1. ARQUITETURA E TECNOLOGIA: - Use as melhores práticas de mercado (seja com React, Vue, ou HTML5/CSS3/JS Vanila moderno — adapte ao que a atividade pede). - Código componentizado, limpo (Clean Code), semântico e com excelente organização de pastas. - Totalmente responsivo (Mobile-First) e focado em performance (carregamento rápido, sem reflows de layout). 2. DESIGN E UI/UX DE ALTO NÍVEL: - Design Minimalista e Sofisticado: Escolha uma paleta de cores moderna (ex: dark mode elegante ou light clean com contrastes premium). Nada de cores primárias puras ou visual amador. - Tipografia Premium: Hierarquia visual clara, excelente espaçamento (padding/margin consistentes) e legibilidade perfeita. - Microinterações e Animações: Adicione transições suaves em hover, foco, estados de clique e carregamento (Loaders/Skeletons), tornando a interface "viva" e prazerosa de interagir. - Acessibilidade (WCAG): Garanta contraste adequado e uso correto de tags ARIA. 3. O QUE VOCÊ DEVE ENTREGAR AGORA: - O passo a passo de como estruturar esse projeto. - O código completo e pronto para rodar dos arquivos principais (HTML, CSS/Tailwind, JS/TS), sem cortar partes importantes ou usar comentários como "// adicione o resto aqui". Eu quero o código funcional e polido. - Explique brevemente o porquê de suas escolhas de design para que eu possa defender o projeto na apresentação. Comece me entregando a estrutura de arquivos ideal e o código da interface principal. Surpreenda-me.
+
+## 5. Estilização com CSS
+
+* **Data:** 16/06/2026
+* **Contexto do Prompt:** Precisávamos desenvolver um visual mais agradável para o projeto, seguindo a proposta do tema da Copa do Mundo 2026 e deixando a interface mais limpa e organizada.
+* **Prompt Utilizado:** *"para esse projeto quero um css claro com detalhes nas cores da bola trionda usada na copa do mundo de 2026 e que torne meu site mais limpo e clean"*
+* **O que a IA sugeriu:** Um estilo visual com cores claras predominantes, combinadas com detalhes inspirados na bola oficial da Copa de 2026, utilizando contrastes suaves, espaçamento adequado e organização com CSS moderno (como Flexbox), visando um layout mais limpo e agradável.
+* **O que mudamos/rejeitamos e por quê:** Adaptamos algumas cores para melhorar a legibilidade e simplificamos alguns elementos visuais para evitar excesso de informação, mantendo o foco em uma interface mais clean e funcional.
+
 

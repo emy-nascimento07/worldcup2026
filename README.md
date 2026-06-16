@@ -2,7 +2,7 @@
 
 ## 📌 Sobre o projeto
 
-Este projeto consiste em uma aplicação web desenvolvida com **HTML, CSS e JavaScript puro (Vanilla JS)** que consome uma API real da Copa do Mundo de 2026.
+Este projeto consiste em uma aplicação web desenvolvida com HTML, CSS e JavaScript puro (Vanilla JS) que consome uma API real da Copa do Mundo de 2026.
 
 O objetivo principal é exibir informações atualizadas sobre o campeonato, como seleções, grupos, partidas e estádios, além de demonstrar boas práticas de desenvolvimento front-end, incluindo:
 
@@ -93,12 +93,11 @@ Exibindo mensagens claras ao usuário sem travar a aplicação.
 1. Clone o repositório:
 
 ```bash
-git clone https://github.com/seu-usuario/seu-repo.git
+git clone https://github.com/emy-nascimento07/worldcup2026
 ```
-
 2. Abra a pasta do projeto
 
-3. Abra o arquivo `index.html` no navegador com 
+3. Abra o arquivo `index.html` no navegador com Live
 
 ---
 
@@ -111,6 +110,8 @@ git clone https://github.com/seu-usuario/seu-repo.git
 ---
 
 ## 👨‍💻 Autores
-
+Emilly Raíssa Nascimento <br>
+Lívia Oliveira Martins Matos <br>
+Vinícius de Oliveira Silva
 
 Projeto desenvolvido para o desafio da Copa do Mundo 2026.

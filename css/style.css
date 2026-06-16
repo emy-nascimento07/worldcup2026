@@ -1,770 +1,689 @@
-/* ================================= */
-/* RESET */
-/* ================================= */
+/* ==========================================================================
+   PALETA DE CORES TRIONDA & CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+:root {
+  /* Tons Base para um Visual Clean/Claro */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --card-hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+
+  /* Cores Temáticas da Bola Trionda */
+  --trionda-red: #e11d48;     /* Vermelho (Canadá) */
+  --trionda-green: #10b981;   /* Verde (México) */
+  --trionda-blue: #2563eb;    /* Azul (EUA) */
+  --trionda-gold: #d97706;    /* Dourado (Detalhes do Troféu) */
+  
+  /* Estados de Sistema */
+  --status-online: var(--trionda-green);
+  --status-offline: var(--trionda-red);
+}
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-:root {
-  --bg: #09090b;
-  --surface: #111113;
-  --card: rgba(24, 24, 27, 0.75);
-
-  --border: rgba(255, 255, 255, 0.08);
-
-  --text: #fafafa;
-  --muted: #a1a1aa;
-
-  --green: #22c55e;
-  --green-hover: #16a34a;
-
-  --blue: #3b82f6;
-
-  --danger: #ef4444;
-
-  --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-
-  --radius-lg: 24px;
-  --radius-md: 18px;
-  --radius-sm: 12px;
-
-  --container: 1400px;
 }
 
 body {
-  font-family: "Inter", sans-serif;
-
-  background: var(--bg);
-
-  color: var(--text);
-
-  overflow-x: hidden;
-
-  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-secondary);
+  color: var(--text-main);
+  line-height: 1.6;
 }
 
-/* ================================= */
-/* BACKGROUND */
-/* ================================= */
-
+/* Efeitos de Fundo Minimistas */
 .bg-gradient {
   position: fixed;
-
-  inset: 0;
-
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(34, 197, 94, 0.18),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at bottom right,
-      rgba(59, 130, 246, 0.15),
-      transparent 40%
-    );
-
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.03), transparent 40%),
+              radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.03), transparent 40%);
   z-index: -2;
 }
 
 .bg-grid {
   position: fixed;
-
-  inset: 0;
-
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0.2;
+  background-image: linear-gradient(var(--border-color) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
   background-size: 40px 40px;
-
   z-index: -1;
 }
 
-/* ================================= */
-/* CONTAINER */
-/* ================================= */
-
+/* Containers de Layout */
 .container {
-  width: min(var(--container), calc(100% - 40px));
-
-  margin: 0 auto;
-
-  padding: 40px 0;
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
 }
 
-/* ================================= */
-/* HEADER */
-/* ================================= */
+.section-header {
+  margin-bottom: 24px;
+}
 
+.section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  position: relative;
+  display: inline-block;
+}
+
+/* Detalhe sutil Trionda abaixo dos títulos principais */
+.section-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -6px; left: 0; width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--trionda-blue), var(--trionda-red), var(--trionda-green));
+  border-radius: 2px;
+}
+
+.section-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   COMPONENTES DA INTERFACE
+   ========================================================================== */
+
+/* Header */
 .header {
-  width: min(var(--container), calc(100% - 40px));
-
-  margin: 0 auto;
-
-  padding: 24px 0;
-
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 15px 5%;
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
+  position: sticky;
+  top: 0; z-index: 100;
 }
 
 .logo {
   display: flex;
-
-  gap: 14px;
-
   align-items: center;
+  gap: 12px;
 }
 
 .logo-icon {
-  width: 52px;
-  height: 52px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 1.4rem;
-
-  border-radius: 16px;
-
-  background: linear-gradient(135deg, var(--green), #0ea5e9);
+  font-size: 1.8rem;
 }
 
 .logo h2 {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, var(--trionda-blue), var(--trionda-red));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .logo span {
-  color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
 }
 
 .header-actions {
   display: flex;
-  gap: 12px;
   align-items: center;
+  gap: 16px;
 }
 
-/* ================================= */
-/* API STATUS */
-/* ================================= */
-
+/* Status da API */
 .api-status {
-  padding: 10px 14px;
-
-  border-radius: 999px;
-
   font-size: 0.85rem;
   font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
 }
 
 .api-status.online {
-  background: rgba(34, 197, 94, 0.15);
-
-  color: #4ade80;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--status-online);
 }
 
 .api-status.offline {
-  background: rgba(239, 68, 68, 0.15);
-
-  color: #f87171;
+  background-color: rgba(225, 29, 72, 0.1);
+  color: var(--status-offline);
 }
 
-/* ================================= */
-/* BUTTONS */
-/* ================================= */
+/* Botões */
+.btn-primary, .btn-secondary {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
 
 .btn-primary {
-  border: none;
-
-  cursor: pointer;
-
-  padding: 14px 22px;
-
-  border-radius: 14px;
-
-  background: linear-gradient(135deg, var(--green), #0ea5e9);
-
+  background-color: var(--trionda-blue);
   color: white;
-
-  font-weight: 700;
-
-  transition: 0.25s;
+  border: none;
 }
 
 .btn-primary:hover {
-  transform: translateY(-3px);
-
-  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.25);
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
-  border: 1px solid var(--border);
-
-  background: rgba(255, 255, 255, 0.03);
-
-  color: white;
-
-  cursor: pointer;
-
-  padding: 14px 22px;
-
-  border-radius: 14px;
-
-  transition: 0.25s;
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background-color: var(--bg-tertiary);
 }
 
-/* ================================= */
-/* HERO */
-/* ================================= */
-
+/* Seção Hero */
 .hero {
-  min-height: 70vh;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
+  padding: 80px 5% 40px 5%;
   text-align: center;
-
-  padding: 60px 20px;
-}
-
-.hero-content {
-  max-width: 900px;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 .hero-badge {
-  display: inline-flex;
-
-  padding: 10px 16px;
-
-  border-radius: 999px;
-
-  border: 1px solid var(--border);
-
-  margin-bottom: 24px;
-
-  color: #4ade80;
-
-  background: rgba(34, 197, 94, 0.08);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--trionda-gold);
+  background-color: rgba(217, 119, 6, 0.1);
+  padding: 6px 14px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .hero h1 {
-  font-size: clamp(3rem, 8vw, 5.5rem);
-
-  line-height: 1.05;
-
-  margin-bottom: 24px;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-top: 16px;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
 }
 
 .hero p {
-  color: var(--muted);
-
-  font-size: 1.2rem;
-
-  line-height: 1.7;
-
-  margin-bottom: 36px;
+  color: var(--text-muted);
+  margin-top: 12px;
+  font-size: 1.1rem;
 }
 
 .hero-buttons {
+  margin-top: 24px;
   display: flex;
-
   justify-content: center;
-
-  gap: 16px;
-
-  flex-wrap: wrap;
+  gap: 12px;
 }
 
-/* ================================= */
-/* SECTION HEADER */
-/* ================================= */
+/* ==========================================================================
+   GRIDS E CARDS (VISUAL CLEAN)
+   ========================================================================== */
 
-.section-header {
-  margin-bottom: 32px;
-}
-
-.section-header h2 {
-  font-size: 2rem;
-
-  margin-bottom: 8px;
-}
-
-.section-header p {
-  color: var(--muted);
-}
-
-/* ================================= */
-/* STATS */
-/* ================================= */
-
+/* Grid Geral de Estatísticas */
 .stats-grid {
   display: grid;
-
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-
   gap: 20px;
 }
 
 .stat-card {
-  backdrop-filter: blur(12px);
-
-  background: var(--card);
-
-  border: 1px solid var(--border);
-
-  border-radius: var(--radius-lg);
-
-  padding: 28px;
-
-  transition: 0.25s;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .stat-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-2px);
+  box-shadow: var(--card-hover-shadow);
 }
 
+/* Detalhe da borda superior imitando as cores da bola */
+.stat-card:nth-child(1) { border-top: 3px solid var(--trionda-blue); }
+.stat-card:nth-child(2) { border-top: 3px solid var(--trionda-red); }
+.stat-card:nth-child(3) { border-top: 3px solid var(--trionda-green); }
+.stat-card:nth-child(4) { border-top: 3px solid var(--trionda-gold); }
+
 .stat-card span {
-  color: var(--muted);
-
-  display: block;
-
-  margin-bottom: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
 }
 
 .stat-card h3 {
-  font-size: 3rem;
-
-  font-weight: 800;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 4px;
 }
 
-/* ================================= */
-/* SEARCH */
-/* ================================= */
-
+/* Inputs de Filtros e Pesquisa */
 .search-container {
-  margin-bottom: 24px;
-}
-
-.search-container input {
   width: 100%;
+  margin-bottom: 20px;
+}
 
-  padding: 18px 20px;
-
-  border-radius: 16px;
-
-  border: 1px solid var(--border);
-
-  background: rgba(255, 255, 255, 0.03);
-
-  color: white;
-
+input[type="text"], select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
   outline: none;
+  transition: border-color 0.2s ease;
 }
 
-.search-container input:focus {
-  border-color: rgba(34, 197, 94, 0.6);
+input[type="text"]:focus, select:focus {
+  border-color: var(--trionda-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-/* ================================= */
-/* GRID PADRÃO */
-/* ================================= */
+.filters {
+  max-width: 250px;
+  margin-bottom: 20px;
+}
 
-.teams-grid,
-.matches-grid,
-.stadiums-grid,
-.groups-grid {
+/* Grids de Elementos Dinâmicos */
+.teams-grid, .groups-grid, .matches-grid {
   display: grid;
-
   gap: 20px;
 }
 
-.teams-grid {
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-}
+.teams-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.groups-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.matches-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 
-.stadiums-grid {
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-}
-
-.matches-grid {
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-}
-
-.groups-grid {
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-}
-
-/* ================================= */
-/* CARDS */
-/* ================================= */
-
-.team-card,
-.match-card,
-.group-card,
-.stadium-card {
-  backdrop-filter: blur(16px);
-
-  background: var(--card);
-
-  border: 1px solid var(--border);
-
-  border-radius: var(--radius-lg);
-
-  padding: 24px;
-
-  transition: 0.3s;
-}
-
-.team-card:hover,
-.match-card:hover,
-.group-card:hover,
-.stadium-card:hover {
-  transform: translateY(-6px);
-
-  border-color: rgba(34, 197, 94, 0.25);
-}
-
-.team-name {
-  font-size: 1.15rem;
-
-  font-weight: 700;
-
-  margin-bottom: 8px;
-}
-
-.team-group {
-  color: var(--muted);
-}
-
-/* ================================= */
-/* MATCH CARD */
-/* ================================= */
-
-.match-card {
+/* Cards de Seleção */
+.team-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: var(--card-shadow);
   display: flex;
-
-  flex-direction: column;
-
-  gap: 14px;
-}
-
-.match-header {
-  display: flex;
-
   justify-content: space-between;
-
-  color: var(--muted);
-
-  font-size: 0.9rem;
-}
-
-.match-teams {
-  display: flex;
-
-  justify-content: space-between;
-
   align-items: center;
 }
 
-.match-score {
-  font-size: 1.8rem;
-
-  font-weight: 800;
+.team-name {
+  font-weight: 600;
+  font-size: 1rem;
 }
 
-.match-footer {
-  color: var(--muted);
-
-  font-size: 0.9rem;
+.team-group {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--bg-tertiary);
+  padding: 4px 8px;
+  border-radius: 6px;
 }
 
-/* ================================= */
-/* GROUP TABLE */
-/* ================================= */
+.clickable-card {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clickable-card:hover {
+  border-color: var(--trionda-blue);
+  transform: translateY(-2px);
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* Cards de Grupos (Tabelas Minimalistas) */
+.group-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+}
 
 .group-title {
-  font-size: 1.2rem;
-
-  font-weight: 800;
-
-  margin-bottom: 18px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
 }
 
 .group-table {
   width: 100%;
-
   border-collapse: collapse;
 }
 
-.group-table th {
-  text-align: left;
-
-  color: var(--muted);
-
-  padding-bottom: 10px;
-}
-
 .group-table td {
-  padding: 10px 0;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 8px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.5);
 }
 
-/* ================================= */
-/* STADIUM */
-/* ================================= */
-
-.stadium-card h3 {
-  margin-bottom: 10px;
+.group-table tr:last-child td {
+  border-bottom: none;
 }
 
-.stadium-card p {
-  color: var(--muted);
-
-  line-height: 1.6;
-}
-
-/* ================================= */
-/* FILTER */
-/* ================================= */
-
-.filters {
-  margin-bottom: 20px;
-}
-
-.filters select {
-  width: 260px;
-
-  max-width: 100%;
-
-  padding: 14px;
-
+/* Cards de Partidas (Estilo Placar Limpo) */
+.match-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
-
-  background: rgba(255, 255, 255, 0.03);
-
-  color: white;
-
-  border: 1px solid var(--border);
+  padding: 20px;
+  box-shadow: var(--card-shadow);
 }
 
-/* ================================= */
-/* LOADING */
-/* ================================= */
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
 
-.loading-card {
-  padding: 40px;
+.match-teams {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0;
+}
 
+.match-teams strong {
+  font-size: 1rem;
+  flex: 1;
+}
+
+.match-teams strong:last-child {
+  text-align: right;
+}
+
+.match-score {
+  background-color: var(--bg-tertiary);
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  min-width: 50px;
   text-align: center;
-
-  border-radius: var(--radius-lg);
-
-  background: rgba(255, 255, 255, 0.03);
-
-  border: 1px solid var(--border);
-
-  color: var(--muted);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
 }
 
-/* ================================= */
-/* ERROR BOX */
-/* ================================= */
+.match-footer {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color);
+}
 
+#stadiumsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Força qualquer elemento filho direto do container a virar um CARD */
+.stadium-card, #stadiumsContainer > * {
+  background-color: #ffffff !important; /* Fundo totalmente branco do card */
+  border: 1px solid #e2e8f0 !important; /* Borda sutil */
+  border-radius: 4px !important;        /* Formato quadrangular (bordas quase retas) */
+  padding: 14px 16px !important;       /* Padding compacto para o card ficar pequeno */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important; /* Sombra leve */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+/* Faixa Trionda no topo do card (Azul, Vermelho e Verde) */
+.stadium-card::before, #stadiumsContainer > *::before {
+  content: '';
+  position: absolute;
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 4px; /* Linha fina colorida */
+  background: linear-gradient(90deg, #2563eb, #e11d48, #10b981) !important;
+}
+
+/* Ajuste dos títulos internos dentro do card */
+.stadium-card h3, #stadiumsContainer > * h3,
+.stadium-card strong, #stadiumsContainer > * strong {
+  font-size: 0.95rem !important;
+  font-weight: 700;
+  color: #0f172a !important;
+  margin-top: 6px !important; /* Espaço para não cobrir a faixa trionda */
+  margin-bottom: 6px !important;
+}
+
+/* Ajuste dos textos de Cidade e Capacidade */
+.stadium-card p, #stadiumsContainer > * p {
+  font-size: 0.8rem !important;
+  color: #64748b !important;
+  margin: 2px 0 !important;
+  line-height: 1.4 !important;
+}
+
+/* Loading e Cartões Vazios */
+.loading-card {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   FEEDBACKS (ERRORS, TOASTS & MODAL)
+   ========================================================================== */
+
+/* Erro Global Box */
 .error-box {
   position: fixed;
-
-  top: 50%;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
-
-  width: min(500px, 90%);
-
-  padding: 30px;
-
-  background: #111113;
-
-  border-radius: 24px;
-
-  border: 1px solid var(--border);
-
-  z-index: 999;
+  bottom: 24px; right: 24px;
+  background-color: var(--bg-primary);
+  border-left: 4px solid var(--trionda-red);
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 400px;
+  z-index: 200;
 }
 
 .error-box h3 {
-  margin-bottom: 12px;
+  font-size: 1rem;
+  color: var(--trionda-red);
+  margin-bottom: 6px;
 }
 
 .error-box p {
-  color: var(--muted);
-
-  margin-bottom: 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
 }
 
-.hidden {
-  display: none;
-}
-
-/* ================================= */
-/* TOAST */
-/* ================================= */
-
+/* Toast Notification */
 .toast {
   position: fixed;
-
-  right: 24px;
-  bottom: 24px;
-
-  padding: 16px 20px;
-
-  border-radius: 14px;
-
-  background: rgba(24, 24, 27, 0.95);
-
-  border: 1px solid var(--border);
-
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background-color: var(--text-main);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 500;
   opacity: 0;
-
-  transform: translateY(20px);
-
-  transition: 0.3s;
-
-  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 300;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
 }
 
 .toast.show {
+  transform: translateX(-50%) translateY(0);
   opacity: 1;
-
-  transform: translateY(0);
 }
 
-/* ================================= */
-/* FOOTER */
-/* ================================= */
+/* Modal de Jogadores (Estrutura Flutuante Clean) */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
 
+.modal-card {
+  background-color: var(--bg-primary);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 650px;
+  max-height: 85vh;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  padding: 24px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 14px;
+}
+
+.modal-header h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  color: var(--trionda-red);
+}
+
+/* Grid de Jogadores dentro do Modal */
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.player-item-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.player-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--bg-tertiary);
+  margin: 0 auto 10px auto;
+  object-fit: cover;
+  border: 2px solid var(--border-color);
+}
+
+.player-info h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.player-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.player-position {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--trionda-blue);
+  background-color: rgba(37, 99, 235, 0.08);
+  padding: 2px 8px;
+  border-radius: 12px;
+  display: inline-block;
+  margin-top: 6px;
+}
+
+/* Helper class */
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
 footer {
-  padding: 80px 20px;
-}
-
-.footer-content {
-  width: min(var(--container), calc(100% - 40px));
-
-  margin: 0 auto;
-
+  margin-top: 80px;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  padding: 30px 5%;
   text-align: center;
 }
 
 .footer-content h3 {
-  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
 }
 
 .footer-content p {
-  color: var(--muted);
-
-  margin-bottom: 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
 }
 
-.footer-content span {
-  color: #4ade80;
-}
-
-/* ================================= */
-/* SCROLLBAR */
-/* ================================= */
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0f0f10;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #262626;
-
-  border-radius: 999px;
-}
-
-/* ================================= */
-/* ANIMATIONS */
-/* ================================= */
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-
-    transform: translateY(30px);
-  }
-
-  to {
-    opacity: 1;
-
-    transform: translateY(0);
-  }
-}
-
-.stat-card,
-.team-card,
-.match-card,
-.group-card,
-.stadium-card {
-  animation: fadeUp 0.5s ease;
-}
-
-/* ================================= */
-/* MOBILE */
-/* ================================= */
-
-@media (max-width: 768px) {
-  .hero h1 {
-    font-size: 3rem;
-  }
-
-  .header {
-    flex-direction: column;
-
-    gap: 20px;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-  }
-
-  .btn-primary,
-  .btn-secondary {
-    width: 100%;
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .groups-grid,
-  .matches-grid,
-  .stadiums-grid,
-  .teams-grid {
-    grid-template-columns: 1fr;
-  }
+#lastUpdate {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--trionda-gold);
 }
